@@ -6,7 +6,7 @@
 		<scrolltime tween="cubic" easing="out">500</scrolltime>
 		<itemgap>-160</itemgap>
 		<onup>20000</onup>
-		<ondown>20001</ondown>
+		<ondown>9000</ondown>
 		<usecontrolcoords>true</usecontrolcoords>
 	</include>
 	<include name="CategoryLabel">
@@ -88,6 +88,7 @@
 				<visible>$PARAM[visible]</visible>
 				<control type="grouplist" id="$PARAM[button_id]577">
 					<orientation>vertical</orientation>
+					<ondown>9000</ondown>
 					<top>0</top>
 					<bottom>0</bottom>
 					<left>50</left>
@@ -1026,7 +1027,7 @@
 	<include name="WidgetListCommon">
 		<scrolltime tween="cubic" easing="out">500</scrolltime>
 		<orientation>horizontal</orientation>
-		<onleft>9000</onleft>
+		<onleft>noop</onleft>
 		<onright>noop</onright>
 		<onunfocus>SetProperty(listposition,$INFO[Container($PARAM[list_id]).Position],home)</onunfocus>
 		<onfocus>Control.Move($PARAM[list_id],-$INFO[Container($PARAM[list_id]).Position])</onfocus>
