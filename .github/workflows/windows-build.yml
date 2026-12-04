@@ -22,9 +22,6 @@ jobs:
       - name: Download MSYS2
         run: tools\buildsteps\windows\x64\download-msys2.bat
 
-      - name: Build MinGW libraries
-        run: tools\buildsteps\windows\x64\make-mingwlibs.bat noprompt sh
-
       - name: Build Kodi and installer
         run: tools\buildsteps\windows\x64\BuildSetup.bat noprompt nobinaryaddons sh
 
