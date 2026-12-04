@@ -1,0 +1,35 @@
+name: Windows build
+
+on:
+  push:
+    branches:
+      - claude/project-thread-omphbv
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download dependencies
+        run: tools\buildsteps\windows\x64\download-dependencies.bat
+
+      - name: Download MSYS2
+        run: tools\buildsteps\windows\x64\download-msys2.bat
+
+      - name: Build MinGW libraries
+        run: tools\buildsteps\windows\x64\make-mingwlibs.bat noprompt sh
+
+      - name: Build Kodi and installer
+        run: tools\buildsteps\windows\x64\BuildSetup.bat noprompt nobinaryaddons sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kodi-windows-x64
+          path: project/Win32BuildSetup/*.exe
+          if-no-files-found: error
